@@ -9,20 +9,27 @@ Until a project is **archived**, every repository must exist in all three places
 
 1. **Local folder** — `/Users/elandahl/Projects/<repo-name>` (same name as the GitHub repo)
 2. **GitHub remote** — `github.com/elandahl/<repo-name>` (or the agreed org), with `origin` tracking `main`
-3. **Cursor / Grok Build project** — visible in the IDE left-hand repositories / chats panel (open or register the Projects folder so chats attach to that repo)
+3. **Cursor / Grok Build sidebar entry** — its **own** named item in the left repositories/chats panel (same `<repo-name>`), with chats that attach to that repo alone
+
+## Sidebar rules (important)
+
+- One sidebar row **per repo**. Name must match the Projects folder / GitHub repo.
+- **Do not** open `/Users/elandahl/Projects` itself as a workspace/chat root (that creates a bogus `Projects` sidebar entry).
+- **Do not** park a long-lived agent on a **multi-root** mashup of unrelated or sibling repos (those show up as truncated names like `plant-sensor-server-…-and-1-more`). Multi-root is OK briefly for cross-repo edits; when done, move the chat back to a single repo root.
+- After creating a new GitHub + Projects folder, **register the Cursor project** by opening that folder as the sole workspace root (or using the chat **Move to** → that folder) so a dedicated sidebar entry appears. Folder + GitHub alone is not enough.
 
 ## When creating a new repo
 
-- Create the folder under `Projects/` first (not only a temp or nested path)
-- `git init`, commit, create the GitHub repo, push
-- Open / move the agent workspace to that folder (or add it as a workspace root) so it appears in the sidebar with its own chat history
-- Do not leave “GitHub-only” or “folder-only” orphans
+1. Create `/Users/elandahl/Projects/<repo-name>`
+2. `git init`, commit, create GitHub repo, push `origin/main`
+3. Open / Move chat to **only** that folder until it appears under repositories by the correct name
+4. Do not leave GitHub-only, folder-only, or multi-root-only orphans
 
-## When splitting or moving work
+## When splitting work (e.g. ops / data / analysis)
 
-- Keep the trinity for each surviving repo
-- Update sibling READMEs with links; do not rely on a folder that has no GitHub remote or no Cursor project entry
+- Each surviving repo gets its own trinity
+- Link siblings in READMEs; do not rely on a multi-root workspace as the permanent home for any of them
 
 ## Archived projects
 
-Archived repos may leave `Projects/`; note archive location in the surviving sibling docs. The trinity rule applies to **active** work only.
+Archived repos may leave `Projects/` and the sidebar; note archive location in surviving sibling docs. The trinity applies to **active** work only.
