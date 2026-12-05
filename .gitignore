@@ -1,5 +1,6 @@
-data/
-logs/
+# Runtime host logs/CSVs only (lab campaign archives under lab/**/data/ are tracked)
+/data/
+/logs/
 __pycache__/
 *.pyc
 .DS_Store
