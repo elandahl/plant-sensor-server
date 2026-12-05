@@ -1,11 +1,19 @@
-# Byrne 417 impulse campaign (2026 Q4)
+# Byrne 417 impulse campaign (2026 Q4) — ops pointer
 
-Unattended heater-impulse integrity logging on `Byrne417_10` / `_11` / `_12`, archived from the Byrne 417 lab Pi.
+Bulk raw CSVs and the MS/analysis plan now live in sibling repos. This folder keeps a short pointer so Feature 3 work remains discoverable from the ops tree.
 
-| Doc | Purpose |
-|-----|---------|
-| [DATASET.md](DATASET.md) | Schema, provenance, quality notes, blind-fault policy |
-| [PLAN.md](PLAN.md) | Analysis plan: protocol assessment, metric bake-off, thermal model, PRBS rerun |
-| [data/](data/) | Daily CSV pull (2026-10-12 → 2026-12-04) |
+| Resource | Repo |
+|----------|------|
+| **Raw data + checksums** | [`elandahl/plant-sensor-data`](https://github.com/elandahl/plant-sensor-data) → `byrne417/impulse-staircase-2026q4/` |
+| **Analysis plan, thesis outline, scripts** | [`elandahl/plant-sensor-byrne-integrity`](https://github.com/elandahl/plant-sensor-byrne-integrity) |
+| **Lab firmware (staircase)** | [`lab/byrne417_10/`](../byrne417_10/) in this repo |
 
-Firmware and early characterization notes: [`../byrne417_10/`](../byrne417_10/).
+## Rollback
+
+Before the split, full CSVs were in this tree. Restore with:
+
+```bash
+git checkout pre-byrne-campaign-split -- lab/byrne417-impulse-campaign-2026q4/
+```
+
+Tag: `pre-byrne-campaign-split` → commit `5789fdb`.

@@ -440,7 +440,7 @@ Server should store `attached_sensors` in CSV (`attached_sensors_json` column) f
 
 **Branch:** `feature/measurement-integrity`  
 **Status:** Planned — after Step 2 for multi-sensor scoring; lab bench can use hardcoded AHT20 earlier  
-**Lab dataset (2026 Q4):** ~50 days of unattended staircase impulses on Byrne417_10/11/12 — see [`lab/byrne417-impulse-campaign-2026q4/`](../lab/byrne417-impulse-campaign-2026q4/) ([PLAN](../lab/byrne417-impulse-campaign-2026q4/PLAN.md), [DATASET](../lab/byrne417-impulse-campaign-2026q4/DATASET.md)).  
+**Lab dataset (2026 Q4):** ~50 days of unattended staircase impulses on Byrne417_10/11/12 — data in [`plant-sensor-data`](https://github.com/elandahl/plant-sensor-data), analysis/thesis in [`plant-sensor-byrne-integrity`](https://github.com/elandahl/plant-sensor-byrne-integrity) ([PLAN](https://github.com/elandahl/plant-sensor-byrne-integrity/blob/main/protocols/PLAN.md)); ops pointer [`lab/byrne417-impulse-campaign-2026q4/`](../lab/byrne417-impulse-campaign-2026q4/). Rollback tag: `pre-byrne-campaign-split`.  
 **Scope:** Replace the placeholder `integrity` block with a real **sensor health check** that verifies the temperature channel responds to a known physical stimulus. Phase 1 uses a **GPIO-driven heating resistor** placed near the temperature sensor; excitation is either a **time-domain impulse** or **PRBS (pseudo-random binary sequence)** with **cross-correlation** to recover the thermal impulse response.
 
 Today, `pico/main.py` always reports `"state": "green"` with no verification. A stuck, disconnected, or drifting sensor can still produce plausible-looking readings. Integrity testing injects a controlled heat input and checks that the sensor’s temperature trace matches expected dynamics.
