@@ -1,0 +1,28 @@
+---
+description: Every active repo must exist as Projects folder + GitHub + Cursor/Grok Build sidebar project
+alwaysApply: true
+---
+
+# Repo trinity (Projects ↔ GitHub ↔ Cursor)
+
+Until a project is **archived**, every repository must exist in all three places:
+
+1. **Local folder** — `/Users/elandahl/Projects/<repo-name>` (same name as the GitHub repo)
+2. **GitHub remote** — `github.com/elandahl/<repo-name>` (or the agreed org), with `origin` tracking `main`
+3. **Cursor / Grok Build project** — visible in the IDE left-hand repositories / chats panel (open or register the Projects folder so chats attach to that repo)
+
+## When creating a new repo
+
+- Create the folder under `Projects/` first (not only a temp or nested path)
+- `git init`, commit, create the GitHub repo, push
+- Open / move the agent workspace to that folder (or add it as a workspace root) so it appears in the sidebar with its own chat history
+- Do not leave “GitHub-only” or “folder-only” orphans
+
+## When splitting or moving work
+
+- Keep the trinity for each surviving repo
+- Update sibling READMEs with links; do not rely on a folder that has no GitHub remote or no Cursor project entry
+
+## Archived projects
+
+Archived repos may leave `Projects/`; note archive location in the surviving sibling docs. The trinity rule applies to **active** work only.
